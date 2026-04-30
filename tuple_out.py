@@ -65,11 +65,12 @@ while not endgame:
                     break
                 else:
                     print("Please enter either 'P' or 'R'.")
+        scores[player_turn] += round_score
+        print(f"\nPlayer {player_turn} scores {round_score} points. Total: {scores[player_turn]}")
+        if scores[player_turn] >= target:
+            print(f"\nPlayer {player_turn} wins! Score: {scores[player_turn]}")
+            game_over = True
+            break
 
-    if player_turn <= number_of_players:
-        player_turn += 1
-        print(player_turn)
-    else:
-        player_turn = 1
-        print(player_turn)
+print("Game Over")
 
