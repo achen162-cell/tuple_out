@@ -1,9 +1,9 @@
 # import os
 import numpy as np
 
-print("\n" + "=" * 50)
-print("Tuple Out: INST_126 Final Project\nAndrew Chen")
-print("=" * 50 + "\n")
+print("\n" + "=" * 100)
+print("-" * 32, "Tuple Out: INST_126 Final Project", "-" * 32, "\nby Andrew Chen")
+print("=" * 100)
 
 players_entered = False
 while not players_entered:    
@@ -15,6 +15,8 @@ while not players_entered:
             print("Please enter an integer 1-4.")
     except ValueError:
         print("Please enter a valid number.")
+print("=" * 100)
+
 target = 100
 print("\nRules")
 print(" - Each player rolls 3 dice per turn.\n - Dice that land on the same number as another cannot be re-rolled. ")
@@ -34,7 +36,12 @@ while not endgame:
         tuple_out = False
         round_score = 0
 
-        print(f"Current scores: { {player: score for player, score in scores.items()} }")
+        print("=" * 100)
+        print("SCOREBOARD:")
+        for player in range(1, number_of_players + 1):
+            print(f"Player {player}: {scores[player]}")
+        print("=" * 100)
+        print(f"PLAYER {player_turn}")
         print(f"\nPlayer {player_turn} Rolls:")
         player_roll = np.array(np.random.choice([1, 2, 3, 4, 5, 6], size = 3))
 
@@ -42,15 +49,18 @@ while not endgame:
             for dice, value in enumerate(player_roll, start = 1):
                 print(f" Dice {dice}: {value}")
 
-            round_score = int(np.sum(player_roll))
-            print(f"Current score: {round_score}")
-
             if len(set(player_roll)) == 1:
+                print("-" * 50)
                 print("TUPLE OUT")
+                print("-" * 50)
                 round_score = 0
                 pass_turn = True
                 tuple_out = True
                 break
+            else:
+                round_score = int(np.sum(player_roll))
+ 
+            print(f"Current score: {round_score}")
 
             frozen_dice = [dice for dice, val in enumerate(player_roll) if np.sum(player_roll == val) > 1]
             free_dice = [dice for dice in [0, 1, 2] if dice not in frozen_dice]
@@ -65,8 +75,9 @@ while not endgame:
                     break
                 else:
                     print("Please enter either 'P' or 'R'.")
+                print()
         scores[player_turn] += round_score
-        print(f"\nPlayer {player_turn} scores {round_score} points. Total: {scores[player_turn]}")
+        print(f"Player {player_turn} scores {round_score} points. Total: {scores[player_turn]}")
         if scores[player_turn] >= target:
             print(f"\nPlayer {player_turn} wins! Score: {scores[player_turn]}")
             game_over = True
