@@ -1,6 +1,5 @@
 # import os
 import numpy as np
-import game_functions
 
 print("\n" + "=" * 50)
 print("Tuple Out: INST_126 Final Project\nAndrew Chen")
@@ -9,49 +8,64 @@ print("=" * 50 + "\n")
 players_entered = False
 while not players_entered:    
     try:
-        number_of_players = int(input("Enter number of players (1-6): "))
-        if 1 <= number_of_players <= 6:
+        number_of_players = int(input("Enter number of players (1-4): "))
+        if 1 <= number_of_players <= 4:
             break
         else:
-            print("Please enter an integer 1-6.")
+            print("Please enter an integer 1-4.")
     except ValueError:
         print("Please enter a valid number.")
-
-target = 50
+target = 100
 print("\nRules")
 print(" - Each player rolls 3 dice per turn.\n - Dice that land on the same number as another cannot be re-rolled. ")
 print(" - Rolling 3 of the same number results in 0 points (TUPLE OUT)\n - Reroll or pass to keep points")
-print(f" - First to {target} points wins!\n")
+print(f" - First to {target} points wins!\n - Surpassing {target} points makes you lose!")
 
-# print(f"{type(number_of_players)}")
-if number_of_players != 1:
+# After rules have been explained, start turn for first player
+# If no Tuple Out, player 1 can choose to pass from rerolling or reroll (any dice that aren't the same as another)
+# Once player 1 tuples out or decides to pass, onto the next player, same process
+# Process repeats until one player's score reaches 50 or until last player who has not surpassed 100 points
+# For final score, use cumsum()? Append score at each round to an array with player overall score?
+
+player_turn = 1
+pass_turn = False
+print(f"\nPlayer {player_turn} Rolls:")
+
+round_score = 0
+player_roll = np.array(np.random.choice([1, 2, 3, 4, 5, 6], size = 3))
+
+while not pass_turn:
+    for dice, value in enumerate(player_roll, start = 1):
+        print(f" Dice {dice}: {value}")
+
+    round_score = int(np.sum(player_roll))
+    print(f"Current score: {round_score}")
+
+    if len(set(player_roll)) == 1:
+        print("TUPLE OUT")
+        round_score = 0
+        pass_turn = True
+        tuple_out = True
+        break
+
+    frozen_dice = [dice for dice, val in enumerate(player_roll) if np.sum(player_roll == val) > 1]
+    free_dice = [dice for dice in [0, 1, 2] if dice not in frozen_dice]
+    
+    while True:
+        turn_nav = input("(P)ass turn or (R)eroll?: ").lower().strip()
+        if turn_nav == "p":
+            pass_turn = True
+            break
+        elif turn_nav == "r":
+            player_roll[free_dice] = np.random.choice([1, 2, 3, 4, 5, 6], size = len(free_dice))
+            break
+        else:
+            print("Please enter either 'P' or 'R'.")
+
+if player_turn <= number_of_players:
+    player_turn += 1
+    print(player_turn)
+else:
     player_turn = 1
-    roll_number = 1
-    turn_results = []
-    flag_two = False
-    flag_three = False
-    dice_one_results = np.random.randint(1, 7)
-    turn_results.append(dice_one_results)
-    dice_two_results = np.random.randint(1, 7)
-    if dice_two_results in turn_results:
-        flag_two
-    turn_results.append(dice_two_results)
-    dice_three_results = np.random.randint(1, 7)
-    if dice_two_results in turn_results:
-        flag_three
-    turn_results.append(dice_three_results)
-    print(turn_results)
-    results = (dice_one_results, dice_two_results, dice_three_results)
-    print(f"\n--- Player {player_turn}, Roll #{roll_number} ---")
-    for dice, value in enumerate(results, 1):
-        print(f"Dice {dice}: {value}")
-    print(f"Results: {results}")
-    # print(f"{type(results)}")
-    if flag_two:
-        reroll_two = game_functions.get_mode("Reroll Dice 2? (Y/N): ")
-        if reroll_two:
-            print("Rerolling Dice 2...")
-    if flag_three:
-        reroll_three = game_functions.get_mode("Reroll Dice 3? (Y/N): ")
-        if reroll_two:
-            print("Rerolling Dice 3...")
+    print(player_turn)
+
