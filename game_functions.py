@@ -1,5 +1,24 @@
 import numpy as np
 
+# define a function that returns the result of a binary selection
+def get_mode(prompt, valid_option1 = ["yes", "y"], valid_option2 = ["no", "n"]):
+    """
+    Provides a prompt asking for a binary input from user
+    Checks if user inputs one of the two valid inputs
+    Returns the user's selection when a valid input is entered
+    """
+    while True:
+        response = input(prompt).lower()
+        if response in valid_option1:
+            return True
+        elif response in valid_option2:
+            return False
+        else:
+            print(f"\nInvalid input, please enter either '{valid_option1}' or '{valid_option2}'\n")
+
+# tests
+# get_mode("Yes or No?: ") # returns True if Yes/Y, False if No/N
+
 def roll_dice():
     """
     Rolls three six-sided dice.
