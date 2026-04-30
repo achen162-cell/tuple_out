@@ -34,7 +34,9 @@ if number_of_players != 1:
     while not endgame:
         # Each player turn
         for player_turn in range (1, number_of_players + 1):
+            # pass_turn = false until player elects to pass or tuples out
             pass_turn = False
+            # round score resets to zero for each player's new turn
             round_score = 0
 
             # printing scoreboard at the beginning of each player's turn
@@ -51,6 +53,8 @@ if number_of_players != 1:
 
             # loop until player elects to pass turn or player tuples out
             while not pass_turn:
+                # enumerate() goes through each number of player_roll and assigns it to a die, starting with Dice 1
+                # prints each die with the number and value that it landed on
                 for dice, value in enumerate(player_roll, start = 1):
                     print(f" Dice {dice}: {value}")
 
@@ -60,42 +64,65 @@ if number_of_players != 1:
                     print("-" * 50)
                     print("TUPLE OUT")
                     print("-" * 50)
+                    # resets score for round to 0 if tuple out
                     round_score = 0
+                    # forces player to forfeit turn
                     pass_turn = True
                     break
                 else:
+                    # as long as player doesn't tuple out, score for the round is the sum of all numbers rolled
+                    # if player rerolls, the new numbers will overwrite the previous ones, except frozen
                     round_score = int(np.sum(player_roll))
-    
+                # self explanatory, prints current score (only kept when player elects to pass)
                 print(f"Current score: {round_score}")
 
+                # 2 lists: frozen dice and free dice
+                # frozen dice lists which dice [0, 1, 2] have values appear more than once
                 frozen_dice = [dice for dice, val in enumerate(player_roll) if np.sum(player_roll == val) > 1]
+                # free dice indicates any dice not in list frozen dice
                 free_dice = [dice for dice in [0, 1, 2] if dice not in frozen_dice]
                 
+                # players can elect to pass turn even if none of their dice values match
                 while True:
                     turn_nav = input("(P)ass turn or (R)eroll?: ").lower().strip()
+                    # pass means turn ends, pass_turn = True
                     if turn_nav == "p":
                         pass_turn = True
                         break
+                    # if player elects to reroll, program rerolls a subset of player_roll; whichever dice are free
                     elif turn_nav == "r":
+                        # changes only the free dice (all three or just one, depending on previous roll of turn)
                         player_roll[free_dice] = np.random.choice([1, 2, 3, 4, 5, 6], size = len(free_dice))
                         break
+                    # avoids error by only allowing user to input the letters 'p' or 'r'
                     else:
                         print("Please enter either 'P' or 'R'.")
                     print()
+            # adds value to given player's overall score when player decides to keep score/tuples out
+            # uses the player indicator player_turn to know which item to add to
+            # adds current round_score to previous
             scores[player_turn] += round_score
+            # prints output in terminal detailing which player earned how many points, and their current total
             print(f"Player {player_turn} scores {round_score} points. Total: {scores[player_turn]}")
+            # checks if the player has reached or exceeded the target
             if scores[player_turn] >= target:
                 print("=" * 100)
                 print(f"\nPlayer {player_turn} wins! Score: {scores[player_turn]}")
                 print("=" * 100)
+                # notifies players and ends game if a player has reached the target
                 endgame = True
                 break
 # Singleplayer mode
 else:
+    # for singleplayer, scores are only for the player and the computer. 1 and "Computer" used as keys
+    # initial score set to zero
     scores = {1:0, "Computer":0}
     endgame = False
+    # player goes first
     player_turn = True
     while not endgame:
+        # script is different if it is computer's turn
+        # script is the same as multiplayer for human player in singleplayer mode, other than scoreboard
         while player_turn:
             pass_turn = False
             round_score = 0
@@ -149,6 +176,7 @@ else:
                 print("=" * 100)
                 end_game = True
                 break
+        # Computer turn
         while not player_turn:
             pass_turn = False
             round_score = 0
@@ -162,6 +190,7 @@ else:
             print("\nCOMPUTER Rolls:")
             player_roll = np.array(np.random.choice([1, 2, 3, 4, 5, 6], size = 3))
 
+            # Computer decision guide on whether to pass or reroll
             while not pass_turn:
                 for dice, value in enumerate(player_roll, start = 1):
                     print(f" Dice {dice}: {value}")
@@ -183,7 +212,6 @@ else:
                 free_dice = [dice for dice in [0, 1, 2] if dice not in frozen_dice]
                 print(frozen_dice)
                 print(free_dice)
-
 
                 while True:
                     if len(free_dice) == 1 and round_score >= 5:
