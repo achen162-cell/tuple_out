@@ -1,10 +1,12 @@
 # import os
 import numpy as np
 
+# printing title
 print("\n" + "=" * 100)
 print("-" * 32, "Tuple Out: INST_126 Final Project", "-" * 32, "\nby Andrew Chen")
 print("=" * 100)
 
+# asks number of players for game
 players_entered = False
 while not players_entered:    
     try:
@@ -21,22 +23,21 @@ target = 100
 print("\nRules")
 print(" - Each player rolls 3 dice per turn.\n - Dice that land on the same number as another cannot be re-rolled. ")
 print(" - Rolling 3 of the same number results in 0 points (TUPLE OUT)\n - Reroll or pass to keep points")
-print(f" - First to {target} points wins!\n - Surpassing {target} points makes you lose!")
+print(f" - First to {target} points wins!")
 
-# After rules have been explained, start turn for first player
-# If no Tuple Out, player 1 can choose to pass from rerolling or reroll (any dice that aren't the same as another)
-# Once player 1 tuples out or decides to pass, onto the next player, same process
-# Process repeats until one player's score reaches 50 or until last player who has not surpassed 100 points
-# For final score, use cumsum()? Append score at each round to an array with player overall score?
+# Multiplayer mode
 if number_of_players != 1:
+    # Scoreboard dictionary
     scores = {player: 0 for player in range(1, number_of_players + 1)}
     endgame = False
+    # Main game
     while not endgame:
+        # Each player turn
         for player_turn in range (1, number_of_players + 1):
             pass_turn = False
-            tuple_out = False
             round_score = 0
 
+            # printing scoreboard at the beginning of each player's turn
             print("=" * 100)
             print("SCOREBOARD:")
             for player in range(1, number_of_players + 1):
@@ -44,19 +45,23 @@ if number_of_players != 1:
             print("=" * 100)
             print(f"PLAYER {player_turn}")
             print(f"\nPlayer {player_turn} Rolls:")
+            
+            # rolling dice for current player, result is an array
             player_roll = np.array(np.random.choice([1, 2, 3, 4, 5, 6], size = 3))
 
+            # loop until player elects to pass turn or player tuples out
             while not pass_turn:
                 for dice, value in enumerate(player_roll, start = 1):
                     print(f" Dice {dice}: {value}")
 
+                # checks if player has tupled out. set() gets rid of all repeats, if all 3 numbers are
+                # the same, length of set(player_roll()) would equal 1
                 if len(set(player_roll)) == 1:
                     print("-" * 50)
                     print("TUPLE OUT")
                     print("-" * 50)
                     round_score = 0
                     pass_turn = True
-                    tuple_out = True
                     break
                 else:
                     round_score = int(np.sum(player_roll))
@@ -85,6 +90,7 @@ if number_of_players != 1:
                 print("=" * 100)
                 endgame = True
                 break
+# Singleplayer mode
 else:
     scores = {1:0, "Computer":0}
     endgame = False
@@ -92,7 +98,6 @@ else:
     while not endgame:
         while player_turn:
             pass_turn = False
-            tuple_out = False
             round_score = 0
 
             print("=" * 100)
@@ -114,7 +119,6 @@ else:
                     print("-" * 50)
                     round_score = 0
                     pass_turn = True
-                    tuple_out = True
                     player_turn = False
                     break
                 else:
@@ -147,7 +151,6 @@ else:
                 break
         while not player_turn:
             pass_turn = False
-            tuple_out = False
             round_score = 0
 
             print("=" * 100)
@@ -169,7 +172,6 @@ else:
                     print("-" * 50)
                     round_score = 0
                     pass_turn = True
-                    tuple_out = True
                     player_turn = True
                     break
                 else:
