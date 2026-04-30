@@ -7,12 +7,14 @@ print("Tuple Out: INST_126 Final Project\nAndrew Chen")
 players_entered = False
 #while not players_entered:
 while not players_entered:    
-    number_of_players = input("Enter number of players: ")
-    if number_of_players in ["1", "2", "3", "4", "5"]:
-        number_of_players = int(number_of_players)
-        players_entered = True
-    else:
-        print("Invalid, please enter an integer 1-5.")
+    try:
+        number_of_players = int(input("Enter number of players (1-6): "))
+        if 1 <= number_of_players <= 6:
+            break
+        else:
+            print("Please enter an integer 1-6.")
+    except ValueError:
+        print("Please enter a valid number.")
 
 # print(f"{type(number_of_players)}")
 if number_of_players != 1:
