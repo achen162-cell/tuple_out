@@ -80,8 +80,10 @@ if number_of_players != 1:
             scores[player_turn] += round_score
             print(f"Player {player_turn} scores {round_score} points. Total: {scores[player_turn]}")
             if scores[player_turn] >= target:
+                print("=" * 100)
                 print(f"\nPlayer {player_turn} wins! Score: {scores[player_turn]}")
-                end_game = True
+                print("=" * 100)
+                endgame = True
                 break
 else:
     scores = {1:0, "Computer":0}
@@ -96,6 +98,7 @@ else:
             print("=" * 100)
             print("SCOREBOARD:")
             print(f"Player 1: {scores[1]}")
+            print(f"COMPUTER: {scores["Computer"]}")
             print("=" * 100)
             print(f"PLAYER {1}")
             print(f"\nPlayer {1} Rolls:")
@@ -137,7 +140,9 @@ else:
             scores[1] += round_score
             print(f"Player {1} scores {round_score} points. Total: {scores[1]}")
             if scores[1] >= target:
+                print("=" * 100)
                 print(f"\nPlayer {player_turn} wins! Score: {scores[1]}")
+                print("=" * 100)
                 end_game = True
                 break
         while not player_turn:
@@ -147,7 +152,8 @@ else:
 
             print("=" * 100)
             print("SCOREBOARD:")
-            print(f"Computer: {scores["Computer"]}")
+            print(f"Player 1: {scores[1]}")
+            print(f"COMPUTER: {scores["Computer"]}")
             print("=" * 100)
             print("COMPUTER")
             print("\nCOMPUTER Rolls:")
@@ -164,7 +170,7 @@ else:
                     round_score = 0
                     pass_turn = True
                     tuple_out = True
-                    player_turn = False
+                    player_turn = True
                     break
                 else:
                     round_score = int(np.sum(player_roll))
@@ -173,33 +179,43 @@ else:
 
                 frozen_dice = [dice for dice, val in enumerate(player_roll) if np.sum(player_roll == val) > 1]
                 free_dice = [dice for dice in [0, 1, 2] if dice not in frozen_dice]
-                
+                print(frozen_dice)
+                print(free_dice)
+
+
                 while True:
-                    if len(free_dice) == 1 and round_score >= 12:
+                    if len(free_dice) == 1 and round_score >= 5:
+                        print("Passing, only 1 free dice, score above/= 10.")
                         pass_turn = True
-                        player_turn = False
+                        player_turn = True
                         break
-                    elif len(free_dice) == 3 and round_score >= 14:
-                        pass_turn = True
-                        player_turn = False
-                        break
-                    elif len(free_dice) == 1 and round_score < 12:
+                    elif len(free_dice) == 1:
+                        print("Rolling, 1 free dice, under 4.")
                         player_roll[free_dice] = np.random.choice([1, 2, 3, 4, 5, 6], size = len(free_dice))
                         break
-                    elif len(free_dice) == 3 and round_score <= 6:
+                    elif len(free_dice) == 3 and round_score > 11:
+                        print("Passing, 3 free dice, score above/= 11")
+                        pass_turn = True
+                        player_turn = True
+                        break
+                    elif len(free_dice) == 3 and round_score <= 11:
+                        print("Rolling, 3 free dice, score under/= 10.")
                         player_roll[free_dice] = np.random.choice([1, 2, 3, 4, 5, 6], size = len(free_dice))
                         break
                     else:
+                        print("Passing")
                         pass_turn = True
-                        player_turn = False
+                        player_turn = True
                         break
                     print()
             scores["Computer"] += round_score
             print(f"COMPUTER scores {round_score} points. Total: {scores["Computer"]}")
             if scores["Computer"] >= target:
+                print("=" * 100)
                 print(f"\nCOMPUTER wins! Score: {scores["Computer"]}")
-                end_game = True
+                print("=" * 100)
+                endgame = True
                 break
 
 print("Game Over")
-
+print("=" * 100, "\n")
