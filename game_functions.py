@@ -29,6 +29,25 @@ def tuple_out(player_roll):
 # player_roll = np.array([1, 1, 1]) # sets player_roll to an imaginary tuple out
 # tuple_out(player_roll) # activates if all values of player_roll are the same and should return true after previous line
 
+def computer_decision(score, free_dice):
+    """
+    Computer decision making function, returns p or r
+    """
+    if len(free_dice) == 1 and score >= 5:
+        print("Passing, only 1 free dice, score above/= 10.")
+        return "p"
+    elif len(free_dice) == 1:
+        print("Rerolling, 1 free dice, under 4.")
+        return "r"
+    elif len(free_dice) == 3 and score > 11:
+        print("Passing, 3 free dice, score above/= 11")
+        return "p"
+    elif len(free_dice) == 3 and score <= 11:
+        print("Rerolling, 3 free dice, score under/= 10.")
+        return "r"
+    else:
+        return "r"
+
 def play_turn(player_name, is_computer = False):
     """
     Plays one turn given who the player is and whether game is in multiplayer or singleplayer mode
@@ -38,33 +57,34 @@ def play_turn(player_name, is_computer = False):
     pass_turn = False
 
     while True:
+        print(f"\nPlayer {player_name} Rolls: ")
         for dice, val in enumerate(player_roll, start=1):
             print(f" Dice {dice}: {val}")
     
-    if tuple_out(player_roll):
-        print("-" * 50)
-        print("TUPLE OUT")
-        print("-" * 50)
-        round_score = 0
-        pass_turn = True
-        return round_score, pass_turn
+        if tuple_out(player_roll):
+            print("-" * 50)
+            print("TUPLE OUT")
+            print("-" * 50)
+            round_score = 0
+            pass_turn = True
+            return round_score, pass_turn
 
-    round_score = int(np.sum(player_roll))
-    print(f"Current score: {round_score}")
+        round_score = int(np.sum(player_roll))
+        print(f"Current score: {round_score}")
 
-    frozen, free = get_frozen_and_free(player_roll)
+        frozen, free = get_frozen_and_free(player_roll)
 
-    if not is_computer:
-        decision = input("(P)ass turn or (R)eroll?: ").lower().strip()
-    else:
-        decision = # need computer decision as a function
-    
-    if decision == "p":
-        pass_turn = True
-        return round_score, pass_turn
-    elif decision == "r":
-        pass_turn = False
-        player_roll[free] = roll_dice(number_of_dice = len(free))
-    else:
-        print("Please enter either 'P' or 'R'.")
+        if not is_computer:
+            decision = input("(P)ass turn or (R)eroll?: ").lower().strip()
+        else:
+            decision = computer_decision(round_score, free)
+        
+        if decision == "p":
+            pass_turn = True
+            return round_score, pass_turn
+        elif decision == "r":
+            pass_turn = False
+            player_roll[free] = roll_dice(number_of_dice = len(free))
+        else:
+            print("Please enter either 'P' or 'R'.")
 
