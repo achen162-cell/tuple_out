@@ -1,5 +1,4 @@
 import game_functions
-import game_functions
 
 # printing title
 print("\n" + "=" * 100)
@@ -16,7 +15,7 @@ print("=" * 100)
 number_of_players = game_functions.gameconfig(prompt="Enter number of players (1-4): ", lower_bound=1, upper_bound=4, error_msg="Please enter a valid integer 1-4.")
 print("=" * 100)
 # Players enter length of game
-target_entered = game_functions.gameconfig(prompt="Please enter target score (50-200): ", lower_bound=50, upper_bound=200, error_msg="ValueError: Please enter a valid integer 50-200.")
+target = game_functions.gameconfig(prompt="Please enter target score (50-200): ", lower_bound=50, upper_bound=200, error_msg="ValueError: Please enter a valid integer 50-200.")
 # Multiplayer mode
 if number_of_players != 1:
     # Scoreboard dictionary
