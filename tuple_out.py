@@ -5,11 +5,17 @@ print("\n" + "=" * 100)
 print("-" * 32, "Tuple Out: INST_126 Final Project", "-" * 32, "\nby Andrew Chen")
 print("=" * 100)
 
+print("Rules")
+print(" - Each player rolls 3 dice per turn.\n - Dice that land on the same number as another cannot be re-rolled. ")
+print(" - Rolling 3 of the same number results in 0 points (TUPLE OUT)\n - Reroll or pass to keep points")
+print(" - First to the goal number of points wins!")
+print("=" * 100)
+
 # asks number of players for game
 players_entered = False
 while not players_entered:    
     try:
-        number_of_players = int(input("Enter number of players (1-4): "))
+        number_of_players = int(input("Enter number of players (1-4): ").strip())
         if 1 <= number_of_players <= 4:
             break
         else:
@@ -18,11 +24,18 @@ while not players_entered:
         print("Please enter a valid number.")
 print("=" * 100)
 
-target = 100
-print("\nRules")
-print(" - Each player rolls 3 dice per turn.\n - Dice that land on the same number as another cannot be re-rolled. ")
-print(" - Rolling 3 of the same number results in 0 points (TUPLE OUT)\n - Reroll or pass to keep points")
-print(f" - First to {target} points wins!")
+# Players enter length of game
+target_entered = False
+while not target_entered:
+    try:    
+        target = int(input("Please enter what you would like to play to (number 50-200): ").strip())
+        if 50 <= target <= 200:
+            break
+        else:
+            raise ValueError
+    except ValueError:
+        print("ValueError: Value must be an intege4r between 50 and 200!")
+        
 
 # Multiplayer mode
 if number_of_players != 1:
