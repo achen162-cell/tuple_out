@@ -15,6 +15,7 @@ print("=" * 100)
 # asks number of players for game
 number_of_players = game_functions.gameconfig(prompt="Enter number of players (1-4): ", lower_bound=1, upper_bound=4, error_msg="Please enter a valid integer 1-4")
 print("=" * 100)
+gamemode = None
 # Multiplayer mode
 if number_of_players != 1:
     # Players enter length of game
@@ -72,6 +73,10 @@ else:
                     endgame = game_functions.print_winner(player_key, scores[player_key])
                     break
     else:
+        with open("highscore.txt") as read_highscore:
+            highscore = int(read_highscore.read())
+        print("=" * 100)
+        print(f"High Score: {highscore}")
         scores = {1:0}
         endgame = False
         turn = 0
@@ -90,12 +95,15 @@ else:
 print("*" * 43, "FINAL SCORES", "*" * 43)
 for player, score in scores.items():
     print(f"* Player {player}: {score}")
-# if gamemode == 2:
+if gamemode == 2:
+    if scores[1] > highscore:    
+        print("* NEW HIGH SCORE *")
+        with open("highscore.txt", mode = "w") as write_highscore:
+            write_highscore.write(str(scores[1]))
+    else:
+        print(f"High Score: {highscore}")
 #     print(f"{high_score}")
 print("=" * 100)
 print(" " * 43, "Game Over", " " * 43, "\n", " " * 37, "Thank you for playing!")
 print("=" * 100, "\n")
-
-if gamemode == 2:
-    with open("results.csv", mode = "w") as write_highscore:
-        write_highscore.write(scores[1])
+    
