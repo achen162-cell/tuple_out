@@ -1,5 +1,4 @@
 import game_functions
-import game_functions
 
 # printing title
 print("\n" + "=" * 100)
@@ -33,9 +32,10 @@ if number_of_players != 1:
     # Main game
     while not endgame:
         # Each player turn
-        for player_turn in range (1, number_of_players + 1):
+        for player_turn in range(1, number_of_players + 1):
             game_functions.print_scoreboard(scores)
-            round_score, pass_turn = game_functions.play_turn(player_turn)        
+            round_score = game_functions.play_turn(player_turn)        
+            
             scores[player_turn] += round_score
             # prints output in terminal detailing which player earned how many points, and their current total
             print(f"Player {player_turn} scores {round_score} points. Total: {scores[player_turn]}")
@@ -45,34 +45,29 @@ if number_of_players != 1:
                 break
 # Singleplayer mode
 else:
-    # for singleplayer, scores are only for the player and the computer. 1 and "Computer" used as keys
+    # for singleplayer, scores are only for the player and the computer. 1 and "CPU" used as keys
     # initial score set to zero
     scores = {1:0, "CPU":0}
     endgame = False
     # player goes first
-    player_turn = True
     while not endgame:
-        # Player turn
-        while player_turn:
+        # loops through between player and CPU
+        for player_turn, player_key in [(1, 1), (2, "CPU")]:
             game_functions.print_scoreboard(scores)
-            round_score, pass_turn, player_turn = game_functions.play_turn("1", multiplayer = False)
+            # runs turns with singleplayer set to True
+            round_score = game_functions.play_turn(player_turn, in_singleplayer = True)
             
-            scores[1] += round_score
-            print(f"Player {1} scores {round_score} points. Total: {scores[1]}")
-            
-            if scores[1] >= target:
-                endgame = game_functions.print_winner(1, scores[1])
-        # Computer turn
-        while not player_turn:
-            game_functions.print_scoreboard(scores)
-            round_score, pass_turn, player_turn = game_functions.play_turn("CPU", multiplayer = False, is_computer = True)
-            
-            scores["CPU"] += round_score
-            print(f"CPU scores {round_score} points. Total: {scores["CPU"]}")
-            
-            if scores["CPU"] >= target:
-                endgame = game_functions.print_winner("CPU", scores["CPU"])
+            scores[player_key] += round_score
+            # prints output in terminal
+            print(f"Player {player_key} scores {round_score} points. Total: {scores[player_key]}")
+            # checks if either player or CPU has won
+            if scores[player_key] >= target:
+                endgame = game_functions.print_winner(player_key, scores[player_key])
                 break
-
-print("Game Over\nThank you for playing!")
+    
+print("*" * 43, "FINAL SCORES", "*" * 43)
+for player, score in scores.items():
+    print(f"* Player {player}: {score}")
+print("=" * 100)
+print(" " * 43, "Game Over", " " * 43, "\n", " " * 37, "Thank you for playing!")
 print("=" * 100, "\n")

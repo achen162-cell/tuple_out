@@ -32,11 +32,11 @@ def print_scoreboard(scores):
     """
     Prints scores
     """
-    print("=" * 50)
+    print("=" * 100)
     print("SCOREBOARD")
     for player, score in scores.items():
         print(f"Player {player}: {score}")
-    print("=" * 50)
+    print("=" * 100)
 
 def computer_decision(score, free_dice):
     """
@@ -57,61 +57,48 @@ def computer_decision(score, free_dice):
     else:
         return "r"
 
-def play_turn(player_name, multiplayer = True, is_computer = False):
+def play_turn(player_name, in_singleplayer = False):
     """
     Plays one turn given who the player is and whether game is in multiplayer or singleplayer mode
     """
     player_roll = roll_dice()
     round_score = 0
     pass_turn = False
-    if not multiplayer and not is_computer:
-        player_turn = True
-    elif not multiplayer and is_computer:
-        player_turn = False
 
     while not pass_turn:
-        print("-" * 50)
-        if not is_computer:
+        print("-" * 100)
+        if not in_singleplayer:
             print(f"\nPlayer {player_name} Rolls: ")
-        else:
+        elif in_singleplayer and player_name == 2:
             print("CPU Rolls: ")
+        else: 
+            print("Player 1 Rolls: ")
         for dice, val in enumerate(player_roll, start=1):
             print(f" Dice {dice}: {val}")
     
         if tuple_out(player_roll):
-            print("-" * 50)
+            print("%" * 100)
             print("TUPLE OUT")
-            print("-" * 50)
+            print("%" * 100)
             round_score = 0
             pass_turn = True
-            if not multiplayer and not is_computer:
-                player_turn = False
-            elif not multiplayer and is_computer:
-                player_turn = True
-            return round_score, pass_turn
-            if not multiplayer:
-                return player_turn
+            return round_score
 
         round_score = int(np.sum(player_roll))
         print(f"Current score: {round_score}")
 
         frozen, free = get_frozen_and_free(player_roll)
 
-        if not is_computer:
+        if not in_singleplayer:
             decision = input("(P)ass turn or (R)eroll?: ").lower().strip()
-        else:
+        elif in_singleplayer and player_name == 1:
+            decision = input("(P)ass turn or (R)eroll?: ").lower().strip()
+        elif player_name == 2:
             decision = computer_decision(round_score, free)
         
         if decision == "p":
             pass_turn = True
-            if not multiplayer and not is_computer:
-                player_turn = False
-            elif not multiplayer and is_computer:
-                player_turn = True      
-            if not multiplayer:
-                return round_score, pass_turn, player_turn
-            else:
-                return round_score, pass_turn
+            return round_score
         elif decision == "r":
             pass_turn = False
             player_roll[free] = roll_dice(number_of_dice = len(free))
