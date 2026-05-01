@@ -9,7 +9,7 @@ print("Rules")
 print(" - Each player rolls three dice per turn\n - Dice that land on the same number as another are 'frozen' and cannot be rerolled")
 print(" - All unfrozen dice can be rerolled)\n - Points per round is determined by sum of all three dice")
 print(" - Rolling three of the same number: 0 points; TUPLE OUT\n - Pass turn to keep current points")
-print(" - (Multiplayer/Singleplayer vs CPU) First to the target score wins!\n - (Singleplayer vs Score) High score in 10 turns")
+print(" - (Multiplayer/Singleplayer vs CPU) First to the target score wins!\n - (Singleplayer vs High Score) Try to beat the High Score in 10 turns")
 print("=" * 100)
 
 # asks number of players for game
@@ -106,4 +106,3 @@ if gamemode == 2:
 print("=" * 100)
 print(" " * 43, "Game Over", " " * 43, "\n", " " * 37, "Thank you for playing!")
 print("=" * 100, "\n")
-    

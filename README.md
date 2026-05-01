@@ -13,7 +13,8 @@ Rules:
 - Points per round is determined by sum of all three dice
 - Rolling 3 of the same number: 0 points; TUPLE OUT
 - Pass turn to keep current points
-- First to target score wins!
+- (Multiplayer/Singleplayer vs CPU) First to target score wins!
+- (Singleplayer vs High Score) Try to get the highest score in 10 turns!
 
 This game supports up to 4 players. If 1 player is selected, player plays against CPU.
 
