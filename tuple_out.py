@@ -1,4 +1,5 @@
 import game_functions
+import game_functions
 
 # printing title
 print("\n" + "=" * 100)
@@ -8,35 +9,14 @@ print("=" * 100)
 print("Rules")
 print(" - Each player rolls 3 dice per turn.\n - Dice that land on the same number as another cannot be re-rolled. ")
 print(" - Rolling 3 of the same number results in 0 points (TUPLE OUT)\n - Reroll or pass to keep points")
-print(" - First to the goal number of points wins!")
+print(" - First to the target score wins!")
 print("=" * 100)
 
 # asks number of players for game
-players_entered = False
-while not players_entered:    
-    try:
-        number_of_players = int(input("Enter number of players (1-4): ").strip())
-        if 1 <= number_of_players <= 4:
-            break
-        else:
-            print("Please enter an integer 1-4.")
-    except ValueError:
-        print("Please enter a valid number.")
+number_of_players = game_functions.gameconfig(prompt="Enter number of players (1-4): ", lower_bound=1, upper_bound=4, error_msg="Please enter a valid integer 1-4.")
 print("=" * 100)
-
 # Players enter length of game
-target_entered = False
-while not target_entered:
-    try:    
-        target = int(input("Please enter what you would like to play to (number 50-200): ").strip())
-        if 50 <= target <= 200:
-            break
-        else:
-            raise ValueError
-    except ValueError:
-        print("ValueError: Value must be an intege4r between 50 and 200!")
-        
-
+target_entered = game_functions.gameconfig(prompt="Please enter target score (50-200): ", lower_bound=50, upper_bound=200, error_msg="ValueError: Please enter a valid integer 50-200.")
 # Multiplayer mode
 if number_of_players != 1:
     # Scoreboard dictionary

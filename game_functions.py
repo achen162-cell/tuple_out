@@ -1,5 +1,21 @@
 import numpy as np
 
+def gameconfig(prompt, lower_bound, upper_bound, error_msg):
+    """
+    Allows user to configurate different numerical settings
+    """
+    while True:
+        try:
+            setting = int(input(f"{prompt}").strip())
+            if lower_bound <= setting <= upper_bound:
+                return setting
+            else:
+                raise ValueError
+        except ValueError:
+            print(f"{error_msg}")
+# test
+# gameconfig(prompt="test", lower_bound=1, upper_bound=2, error_msg="error")
+
 def roll_dice(sides_per_dice = range(1, 7), number_of_dice = 3):
     """
     Rolls a given number of dice, default 6 sided dice, default = 3 dice
@@ -37,6 +53,8 @@ def print_scoreboard(scores):
     for player, score in scores.items():
         print(f"Player {player}: {score}")
     print("=" * 100)
+# test
+# print_scoreboard(scores={1:2, 2:3})
 
 def computer_decision(score, free_dice):
     """
@@ -56,6 +74,11 @@ def computer_decision(score, free_dice):
         return "r"
     else:
         return "r"
+# test
+# computer_decision(6, [0]) # pass
+# computer_decision(3, [0]) # reroll
+# computer_decision(13, [0, 1, 2]) # pass
+# computer_decision(10, [0, 1, 2]) # reroll
 
 def play_turn(player_name, in_singleplayer = False):
     """
@@ -114,3 +137,5 @@ def print_winner(winner, score):
     print("=" * 100)
     endgame = True
     return endgame
+# test
+# print_winner(1, 100)
