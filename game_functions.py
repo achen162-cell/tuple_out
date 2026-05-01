@@ -107,14 +107,23 @@ def play_turn(player_name, multiplayer = True, is_computer = False):
             if not multiplayer and not is_computer:
                 player_turn = False
             elif not multiplayer and is_computer:
-                player_turn = True
-            return round_score, pass_turn
+                player_turn = True      
             if not multiplayer:
-                return player_turn
+                return round_score, pass_turn, player_turn
+            else:
+                return round_score, pass_turn
         elif decision == "r":
             pass_turn = False
             player_roll[free] = roll_dice(number_of_dice = len(free))
         else:
             print("Please enter either 'P' or 'R'.")
     
-
+def print_winner(winner, score):
+    """
+    Prints who the winner is
+    """
+    print("=" * 100)
+    print(f"Player {winner} wins! Score: {score}")
+    print("=" * 100)
+    endgame = True
+    return endgame
