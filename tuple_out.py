@@ -5,7 +5,7 @@ print("\n" + "=" * 100)
 print("-" * 32, "Tuple Out: INST_126 Final Project", "-" * 32, "\nby Andrew Chen")
 print("=" * 100)
 
-print("Rules")
+print("How to Play")
 print(" - Each player rolls three dice per turn\n - Dice that land on the same number as another are 'frozen' and cannot be rerolled")
 print(" - All unfrozen dice can be rerolled)\n - Points per round is determined by sum of all three dice")
 print(" - Rolling three of the same number: 0 points; TUPLE OUT\n - Pass turn to keep current points")
